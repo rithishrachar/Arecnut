@@ -1,0 +1,694 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Arecanut Price Signal</title>
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script crossorigin src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <script crossorigin src="https://unpkg.com/framer-motion/dist/framer-motion.umd.js"></script>
+  <style>
+    :root {
+      --ink: #171a18;
+      --muted: #61706a;
+      --paper: #f7faf7;
+      --panel: #ffffff;
+      --line: #d9e4df;
+      --green: #16834f;
+      --mint: #d9f4e4;
+      --cyan: #29a8b7;
+      --red: #d94a3a;
+      --gold: #d0a51e;
+      --shadow: 0 24px 70px rgba(24, 55, 39, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background:
+        linear-gradient(120deg, rgba(22, 131, 79, 0.08), transparent 32%),
+        linear-gradient(300deg, rgba(41, 168, 183, 0.12), transparent 36%),
+        var(--paper);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      letter-spacing: 0;
+    }
+
+    button, input, select {
+      font: inherit;
+      letter-spacing: 0;
+    }
+
+    .page {
+      position: relative;
+      overflow: hidden;
+      min-height: 100vh;
+    }
+
+    .field-lines {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.6;
+    }
+
+    .shell {
+      position: relative;
+      width: min(1180px, calc(100% - 36px));
+      margin: 0 auto;
+      padding: 34px 0 48px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 26px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 40px;
+      height: 40px;
+      border: 1px solid rgba(22, 131, 79, 0.28);
+      border-radius: 8px;
+      background: var(--mint);
+      color: var(--green);
+    }
+
+    .status {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .pulse {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 0 0 rgba(22, 131, 79, 0.48);
+      animation: pulse 1.7s infinite;
+    }
+
+    @keyframes pulse {
+      70% { box-shadow: 0 0 0 12px rgba(22, 131, 79, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(22, 131, 79, 0); }
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(320px, 0.95fr);
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .intro {
+      padding: 28px 0 10px;
+    }
+
+    .eyebrow {
+      width: fit-content;
+      padding: 8px 10px;
+      border: 1px solid rgba(41, 168, 183, 0.3);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.72);
+      color: #13727b;
+      font-size: 0.82rem;
+      font-weight: 750;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 680px;
+      margin: 18px 0 16px;
+      font-size: clamp(2.25rem, 6vw, 5.45rem);
+      line-height: 0.95;
+      letter-spacing: 0;
+    }
+
+    .lede {
+      max-width: 620px;
+      color: var(--muted);
+      font-size: 1.08rem;
+      line-height: 1.75;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 26px;
+    }
+
+    .stat {
+      min-height: 110px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.78);
+      box-shadow: 0 14px 42px rgba(28, 75, 50, 0.08);
+    }
+
+    .stat span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    .stat strong {
+      display: block;
+      margin-top: 10px;
+      font-size: clamp(1.35rem, 3vw, 2rem);
+    }
+
+    .predictor {
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.92);
+      box-shadow: var(--shadow);
+    }
+
+    .predictor h2,
+    .section-title h2 {
+      margin: 0;
+      font-size: 1.25rem;
+    }
+
+    .predictor p {
+      margin: 8px 0 18px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    label {
+      display: grid;
+      gap: 7px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    input,
+    select {
+      width: 100%;
+      height: 48px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fbfdfb;
+      color: var(--ink);
+      padding: 0 12px;
+      outline: none;
+      transition: border 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    input:focus,
+    select:focus {
+      border-color: var(--green);
+      box-shadow: 0 0 0 4px rgba(22, 131, 79, 0.14);
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+
+    .primary,
+    .secondary {
+      min-height: 46px;
+      border: 0;
+      border-radius: 8px;
+      padding: 0 16px;
+      cursor: pointer;
+      font-weight: 800;
+    }
+
+    .primary {
+      background: var(--green);
+      color: #fff;
+    }
+
+    .secondary {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+    }
+
+    .result {
+      margin-top: 18px;
+      padding: 18px;
+      border-radius: 8px;
+      background: #ecf8f0;
+      border: 1px solid rgba(22, 131, 79, 0.2);
+      overflow: hidden;
+    }
+
+    .result small {
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .price {
+      margin: 8px 0 6px;
+      font-size: clamp(2.1rem, 7vw, 4rem);
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .signal {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: #fff;
+      color: var(--green);
+      font-weight: 800;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(320px, 0.72fr);
+      gap: 24px;
+      margin-top: 24px;
+    }
+
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.88);
+      box-shadow: 0 18px 55px rgba(28, 75, 50, 0.1);
+      padding: 20px;
+    }
+
+    .section-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .section-title p {
+      margin: 4px 0 0;
+      color: var(--muted);
+    }
+
+    .chart {
+      width: 100%;
+      min-height: 320px;
+    }
+
+    .samples {
+      display: grid;
+      gap: 10px;
+    }
+
+    .sample {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 10px;
+      align-items: center;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fbfdfb;
+    }
+
+    .sample span {
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .sample strong {
+      display: block;
+      margin-top: 4px;
+    }
+
+    .gap {
+      color: var(--red);
+      font-weight: 850;
+    }
+
+    .loader {
+      display: inline-block;
+      width: 18px;
+      height: 18px;
+      border: 3px solid rgba(255, 255, 255, 0.5);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    @media (max-width: 880px) {
+      .hero,
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stats {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .shell {
+        width: min(100% - 24px, 1180px);
+        padding-top: 22px;
+      }
+
+      .topbar,
+      .section-title {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .form-grid,
+      .sample {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    {% raw %}
+    const { useEffect, useMemo, useState } = React;
+    const motion = window.Motion?.motion || {
+      div: "div",
+      section: "section",
+      path: "path",
+      svg: "svg"
+    };
+
+    const rupee = new Intl.NumberFormat("en-IN", {
+      style: "currency",
+      currency: "INR",
+      maximumFractionDigits: 0
+    });
+
+    const months = [
+      "January", "February", "March", "April", "May", "June",
+      "July", "August", "September", "October", "November", "December"
+    ];
+
+    function FieldLines() {
+      return (
+        <svg className="field-lines" viewBox="0 0 1200 760" preserveAspectRatio="none">
+          {[120, 220, 340, 470, 620, 790, 960, 1120].map((x, index) => (
+            <motion.path
+              key={x}
+              d={`M ${x} -40 C ${x - 140} 180, ${x + 170} 360, ${x - 50} 800`}
+              fill="none"
+              stroke={index % 2 ? "rgba(41,168,183,.22)" : "rgba(22,131,79,.18)"}
+              strokeWidth="2"
+              initial={{ pathLength: 0, opacity: 0 }}
+              animate={{ pathLength: 1, opacity: 1 }}
+              transition={{ duration: 1.6, delay: index * 0.08 }}
+            />
+          ))}
+        </svg>
+      );
+    }
+
+    function SparkChart({ data = [], forecast }) {
+      const points = useMemo(() => {
+        const values = data.map(item => item.price);
+        if (forecast) values.push(forecast.predictedPrice);
+        const min = Math.min(...values);
+        const max = Math.max(...values);
+        const spread = Math.max(max - min, 1);
+        return values.map((value, index) => {
+          const x = 30 + (index * (720 / Math.max(values.length - 1, 1)));
+          const y = 270 - ((value - min) / spread) * 220;
+          return { x, y, value };
+        });
+      }, [data, forecast]);
+
+      const path = points.map((point, index) => `${index ? "L" : "M"} ${point.x} ${point.y}`).join(" ");
+      const area = `${path} L ${points[points.length - 1]?.x || 30} 292 L 30 292 Z`;
+
+      return (
+        <svg className="chart" viewBox="0 0 780 320" role="img" aria-label="Monthly modal price trend">
+          <defs>
+            <linearGradient id="chartFill" x1="0" x2="0" y1="0" y2="1">
+              <stop offset="0%" stopColor="rgba(22,131,79,.32)" />
+              <stop offset="100%" stopColor="rgba(22,131,79,0)" />
+            </linearGradient>
+          </defs>
+          {[70, 125, 180, 235, 290].map(y => (
+            <line key={y} x1="24" x2="754" y1={y} y2={y} stroke="rgba(97,112,106,.18)" />
+          ))}
+          <motion.path d={area} fill="url(#chartFill)" initial={{ opacity: 0 }} animate={{ opacity: 1 }} />
+          <motion.path
+            d={path}
+            fill="none"
+            stroke="#16834f"
+            strokeWidth="5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            initial={{ pathLength: 0 }}
+            animate={{ pathLength: 1 }}
+            transition={{ duration: 1.2 }}
+          />
+          {points.map((point, index) => (
+            <motion.circle
+              key={`${point.x}-${point.y}`}
+              cx={point.x}
+              cy={point.y}
+              r={index === points.length - 1 ? 7 : 4}
+              fill={index === points.length - 1 ? "#d0a51e" : "#29a8b7"}
+              initial={{ scale: 0 }}
+              animate={{ scale: 1 }}
+              transition={{ delay: index * 0.04 }}
+            />
+          ))}
+          {data.slice(-4).map((item, index) => (
+            <text key={item.label} x={500 + index * 66} y="310" fill="#61706a" fontSize="14">
+              {item.label.split(" ")[0]}
+            </text>
+          ))}
+        </svg>
+      );
+    }
+
+    function App() {
+      const [overview, setOverview] = useState(null);
+      const [evaluation, setEvaluation] = useState(null);
+      const [prediction, setPrediction] = useState(null);
+      const [loading, setLoading] = useState(false);
+      const [year, setYear] = useState(new Date().getFullYear());
+      const [month, setMonth] = useState(new Date().getMonth() + 1);
+
+      useEffect(() => {
+        fetch("/api/overview")
+          .then(response => response.json())
+          .then(data => {
+            setOverview(data);
+            setYear(Math.max(data.yearEnd, new Date().getFullYear()));
+          });
+        fetch("/api/evaluate")
+          .then(response => response.json())
+          .then(setEvaluation);
+      }, []);
+
+      async function runPrediction(event) {
+        event.preventDefault();
+        setLoading(true);
+        const response = await fetch("/api/predict", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ year, month })
+        });
+        const data = await response.json();
+        setPrediction(data);
+        setLoading(false);
+      }
+
+      const directionText = {
+        rising: "Upward signal",
+        cooling: "Cooling signal",
+        steady: "Stable signal"
+      };
+
+      return (
+        <main className="page">
+          <FieldLines />
+          <div className="shell">
+            <header className="topbar">
+              <motion.div className="brand" initial={{ y: -12, opacity: 0 }} animate={{ y: 0, opacity: 1 }}>
+                <div className="brand-mark">AP</div>
+                <div>Arecanut Price Signal</div>
+              </motion.div>
+              <div className="status"><span className="pulse"></span> Model ready on local Flask</div>
+            </header>
+
+            <section className="hero">
+              <motion.div className="intro" initial={{ x: -28, opacity: 0 }} animate={{ x: 0, opacity: 1 }}>
+                <div className="eyebrow">LSTM market forecast</div>
+                <h1>Forecast the next arecanut modal price.</h1>
+                <p className="lede">
+                  Choose a month and year to get a live model prediction backed by the Agmar dataset.
+                  The chart keeps the recent monthly movement in view while the prediction updates.
+                </p>
+
+                <div className="stats">
+                  <div className="stat">
+                    <span>Dataset rows</span>
+                    <strong>{overview ? overview.records.toLocaleString("en-IN") : "..."}</strong>
+                  </div>
+                  <div className="stat">
+                    <span>Latest modal price</span>
+                    <strong>{overview ? rupee.format(overview.latestPrice) : "..."}</strong>
+                  </div>
+                  <div className="stat">
+                    <span>Observed range</span>
+                    <strong>{overview ? `${overview.yearStart}-${overview.yearEnd}` : "..."}</strong>
+                  </div>
+                </div>
+              </motion.div>
+
+              <motion.form
+                className="predictor"
+                onSubmit={runPrediction}
+                initial={{ x: 28, opacity: 0 }}
+                animate={{ x: 0, opacity: 1 }}
+                transition={{ delay: 0.12 }}
+              >
+                <h2>Run Prediction</h2>
+                <p>Enter the target period and let the saved neural network estimate modal price per quintal.</p>
+                <div className="form-grid">
+                  <label>
+                    Year
+                    <input
+                      type="number"
+                      min="2000"
+                      max="2035"
+                      value={year}
+                      onChange={event => setYear(event.target.value)}
+                    />
+                  </label>
+                  <label>
+                    Month
+                    <select value={month} onChange={event => setMonth(event.target.value)}>
+                      {months.map((name, index) => (
+                        <option key={name} value={index + 1}>{name}</option>
+                      ))}
+                    </select>
+                  </label>
+                </div>
+                <div className="actions">
+                  <motion.button className="primary" type="submit" whileTap={{ scale: 0.97 }}>
+                    {loading ? <span className="loader"></span> : "Predict Price"}
+                  </motion.button>
+                  <button
+                    className="secondary"
+                    type="button"
+                    onClick={() => {
+                      setYear(overview?.yearEnd || new Date().getFullYear());
+                      setMonth(6);
+                    }}
+                  >
+                    Reset
+                  </button>
+                </div>
+
+                <motion.div
+                  className="result"
+                  key={prediction?.predictedPrice || "empty"}
+                  initial={{ y: 16, opacity: 0 }}
+                  animate={{ y: 0, opacity: 1 }}
+                >
+                  <small>{prediction ? `${prediction.monthLabel} ${prediction.year}` : "Waiting for input"}</small>
+                  <div className="price">
+                    {prediction ? rupee.format(prediction.predictedPrice) : rupee.format(0)}
+                  </div>
+                  <span className="signal">
+                    {prediction ? directionText[prediction.direction] : "Ready signal"}
+                  </span>
+                  {prediction?.historicalAverage && (
+                    <p>Historical average for this month: {rupee.format(prediction.historicalAverage)}</p>
+                  )}
+                </motion.div>
+              </motion.form>
+            </section>
+
+            <section className="grid">
+              <motion.div className="panel" initial={{ y: 24, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.2 }}>
+                <div className="section-title">
+                  <div>
+                    <h2>Monthly Movement</h2>
+                    <p>Recent modal price averages with the latest forecast point.</p>
+                  </div>
+                  <strong>{overview ? overview.latestDate : "Loading"}</strong>
+                </div>
+                <SparkChart data={overview?.trend || []} forecast={prediction} />
+              </motion.div>
+
+              <motion.div className="panel" initial={{ y: 24, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.3 }}>
+                <div className="section-title">
+                  <div>
+                    <h2>Model Output</h2>
+                    <p>Saved model check against held-out test rows.</p>
+                  </div>
+                </div>
+                <div className="stats" style={{ gridTemplateColumns: "1fr" }}>
+                  <div className="stat">
+                    <span>Mean squared error</span>
+                    <strong>{evaluation ? evaluation.mse.toFixed(6) : "..."}</strong>
+                  </div>
+                </div>
+                <div className="samples">
+                  {(evaluation?.samples || []).map((item, index) => (
+                    <motion.div className="sample" key={index} initial={{ opacity: 0, x: 18 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.36 + index * 0.06 }}>
+                      <div><span>Actual</span><strong>{rupee.format(item.actual)}</strong></div>
+                      <div><span>Predicted</span><strong>{rupee.format(item.predicted)}</strong></div>
+                      <div className="gap">{item.gap > 0 ? "+" : ""}{rupee.format(item.gap)}</div>
+                    </motion.div>
+                  ))}
+                </div>
+              </motion.div>
+            </section>
+          </div>
+        </main>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+    {% endraw %}
+  </script>
+</body>
+</html>

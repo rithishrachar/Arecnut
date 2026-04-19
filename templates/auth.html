@@ -1,0 +1,608 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Account Access | Arecanut Price Signal</title>
+  <style>
+    .fallback-page {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(320px, 430px);
+      gap: 32px;
+      align-items: center;
+      padding: 40px min(6vw, 64px);
+      background: linear-gradient(130deg, rgba(20, 134, 83, 0.1), transparent 34%),
+        linear-gradient(305deg, rgba(29, 147, 166, 0.13), transparent 38%),
+        #f6faf7;
+      color: #171a18;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    .fallback-copy h1 {
+      max-width: 680px;
+      margin: 14px 0;
+      font-size: clamp(2.35rem, 6vw, 5rem);
+      line-height: 0.98;
+      letter-spacing: 0;
+    }
+
+    .fallback-copy p,
+    .fallback-help {
+      color: #5f7069;
+      line-height: 1.7;
+    }
+
+    .fallback-badge {
+      display: inline-block;
+      border: 1px solid rgba(29, 147, 166, 0.25);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.8);
+      color: #1d7888;
+      padding: 8px 10px;
+      font-size: 0.84rem;
+      font-weight: 850;
+      text-transform: uppercase;
+    }
+
+    .fallback-card {
+      border: 1px solid #d8e4de;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.96);
+      box-shadow: 0 26px 80px rgba(23, 26, 24, 0.16);
+      padding: 24px;
+      animation: fallbackRise 0.45s ease both;
+    }
+
+    .fallback-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .fallback-mark {
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      border: 1px solid rgba(20, 134, 83, 0.24);
+      border-radius: 8px;
+      background: #dff4e8;
+      color: #148653;
+      font-weight: 950;
+    }
+
+    .fallback-card h2 {
+      margin: 0;
+      font-size: 1.85rem;
+    }
+
+    .fallback-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      border: 1px solid #d8e4de;
+      border-radius: 8px;
+      background: #f6faf7;
+      padding: 4px;
+      margin: 18px 0;
+    }
+
+    .fallback-tabs button,
+    .fallback-submit {
+      height: 42px;
+      border: 0;
+      border-radius: 8px;
+      cursor: pointer;
+      font: inherit;
+      font-weight: 850;
+    }
+
+    .fallback-tabs button {
+      background: transparent;
+      color: #5f7069;
+    }
+
+    .fallback-tabs button.active {
+      background: #fff;
+      color: #148653;
+      box-shadow: 0 8px 20px rgba(23, 26, 24, 0.08);
+    }
+
+    .fallback-form {
+      display: grid;
+      gap: 14px;
+    }
+
+    .fallback-field {
+      display: grid;
+      gap: 7px;
+      color: #5f7069;
+      font-size: 0.9rem;
+      font-weight: 800;
+    }
+
+    .fallback-field input {
+      height: 48px;
+      border: 1px solid #d8e4de;
+      border-radius: 8px;
+      background: #fff;
+      color: #171a18;
+      padding: 0 12px;
+      outline: none;
+      font: inherit;
+    }
+
+    .fallback-field input:focus {
+      border-color: #148653;
+      box-shadow: 0 0 0 4px rgba(20, 134, 83, 0.14);
+    }
+
+    .fallback-submit {
+      background: #148653;
+      color: #fff;
+      height: 48px;
+    }
+
+    .fallback-message {
+      display: none;
+      border-radius: 8px;
+      padding: 11px 12px;
+      font-size: 0.9rem;
+      font-weight: 750;
+    }
+
+    .fallback-message.show {
+      display: block;
+    }
+
+    .fallback-message.success {
+      border: 1px solid rgba(20, 134, 83, 0.28);
+      background: #e9f8ef;
+      color: #126c43;
+    }
+
+    .fallback-message.error {
+      border: 1px solid #e7b9b2;
+      background: #fff1ef;
+      color: #b73529;
+    }
+
+    @keyframes fallbackRise {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 860px) {
+      .fallback-page {
+        grid-template-columns: 1fr;
+        padding: 24px;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#f6faf7] text-ink antialiased">
+  <div id="root">
+    <main class="fallback-page">
+      <section class="fallback-copy">
+        <span class="fallback-badge">Arecanut Price Forecast</span>
+        <h1>Sign in to predict arecanut modal prices.</h1>
+        <p>Use the Agmar dataset dashboard to forecast monthly modal price, review recent market movement, and compare saved model output.</p>
+      </section>
+
+      <section class="fallback-card">
+        <div class="fallback-brand">
+          <div class="fallback-mark">AP</div>
+          <div>
+            <strong>Forecast Dashboard</strong>
+            <h2 id="fallback-title">Open Price Predictor</h2>
+          </div>
+        </div>
+
+        <div class="fallback-tabs">
+          <button type="button" class="active" data-fallback-mode="login">Login</button>
+          <button type="button" data-fallback-mode="register">Register</button>
+          <button type="button" data-fallback-mode="forgot">Reset</button>
+        </div>
+
+        <form class="fallback-form" id="fallback-form">
+          <label class="fallback-field" data-field="name">
+            Full Name
+            <input name="name" autocomplete="name" placeholder="Your name">
+          </label>
+
+          <label class="fallback-field" data-field="email">
+            Email
+            <input name="email" type="email" autocomplete="email" placeholder="you@example.com">
+          </label>
+
+          <label class="fallback-field" data-field="phone">
+            Phone Number
+            <input name="phone" type="tel" autocomplete="tel" placeholder="+919876543210">
+          </label>
+
+          <label class="fallback-field" data-field="otp">
+            OTP
+            <input name="otp" autocomplete="one-time-code" placeholder="6-digit code">
+          </label>
+
+          <label class="fallback-field" data-field="password">
+            Password
+            <input name="password" type="password" autocomplete="current-password" placeholder="Minimum 8 characters">
+          </label>
+
+          <p class="fallback-help" id="fallback-help">Login to run LSTM price predictions for selected months and years.</p>
+          <div class="fallback-message" id="fallback-message"></div>
+          <button class="fallback-submit" id="fallback-submit" type="submit">Login</button>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    window.INITIAL_AUTH_MODE = "{{ initial_mode }}";
+  </script>
+  <script>
+    (function () {
+      const state = {
+        mode: window.INITIAL_AUTH_MODE || "login",
+        otpSent: false
+      };
+      const fields = {
+        name: document.querySelector('[data-field="name"]'),
+        email: document.querySelector('[data-field="email"]'),
+        phone: document.querySelector('[data-field="phone"]'),
+        otp: document.querySelector('[data-field="otp"]'),
+        password: document.querySelector('[data-field="password"]')
+      };
+      const title = document.getElementById("fallback-title");
+      const help = document.getElementById("fallback-help");
+      const submitButton = document.getElementById("fallback-submit");
+      const messageBox = document.getElementById("fallback-message");
+      const form = document.getElementById("fallback-form");
+      const tabs = Array.from(document.querySelectorAll("[data-fallback-mode]"));
+
+      function setMessage(type, text) {
+        messageBox.className = `fallback-message ${type} ${text ? "show" : ""}`;
+        messageBox.textContent = text || "";
+      }
+
+      function showField(name, visible) {
+        fields[name].style.display = visible ? "grid" : "none";
+      }
+
+      function render() {
+        tabs.forEach(tab => tab.classList.toggle("active", tab.dataset.fallbackMode === state.mode));
+        showField("name", state.mode === "register");
+        showField("email", state.mode === "login" || state.mode === "register");
+        showField("phone", state.mode === "register" || state.mode === "forgot");
+        showField("otp", state.mode === "forgot" && state.otpSent);
+        showField("password", state.mode !== "forgot" || state.otpSent);
+
+        if (state.mode === "login") {
+          title.textContent = "Open Price Predictor";
+          help.textContent = "Login to run LSTM price predictions for selected months and years.";
+          submitButton.textContent = "Login";
+        } else if (state.mode === "register") {
+          title.textContent = "Create Forecast Account";
+          help.textContent = "Register to save access for the arecanut price prediction dashboard.";
+          submitButton.textContent = "Register";
+        } else {
+          title.textContent = "Recover Dashboard Access";
+          help.textContent = state.otpSent
+            ? "Enter the dummy OTP and set a new dashboard password."
+            : "Enter the registered phone number for your forecast account.";
+          submitButton.textContent = state.otpSent ? "Reset Password" : "Send OTP";
+        }
+      }
+
+      tabs.forEach(tab => {
+        tab.addEventListener("click", () => {
+          state.mode = tab.dataset.fallbackMode;
+          state.otpSent = false;
+          setMessage("", "");
+          render();
+        });
+      });
+
+      form.addEventListener("submit", async event => {
+        event.preventDefault();
+        setMessage("", "");
+        submitButton.disabled = true;
+        const data = Object.fromEntries(new FormData(form).entries());
+        const endpoint = state.mode === "register"
+          ? "/api/auth/register"
+          : state.mode === "login"
+            ? "/api/auth/login"
+            : state.otpSent
+              ? "/api/auth/reset-password"
+              : "/api/auth/request-otp";
+        const payload = state.mode === "register"
+          ? { name: data.name, email: data.email, phone: data.phone, password: data.password }
+          : state.mode === "login"
+            ? { email: data.email, password: data.password }
+            : state.otpSent
+              ? { phone: data.phone, otp: data.otp, password: data.password }
+              : { phone: data.phone };
+
+        try {
+          const response = await fetch(endpoint, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          const result = await response.json();
+          if (!response.ok) throw new Error(result.message || "Something went wrong.");
+          setMessage("success", result.message || "Done.");
+          if (result.redirect) {
+            window.location.href = result.redirect;
+            return;
+          }
+          if (state.mode === "forgot" && !state.otpSent) {
+            state.otpSent = true;
+            render();
+          } else if (state.mode === "forgot" && state.otpSent) {
+            setTimeout(() => {
+              state.mode = "login";
+              state.otpSent = false;
+              render();
+            }, 900);
+          }
+        } catch (error) {
+          setMessage("error", error.message);
+        } finally {
+          submitButton.disabled = false;
+        }
+      });
+
+      render();
+    })();
+  </script>
+  <script type="text/plain" data-disabled="react-auth-version">
+    {% raw %}
+    const { useMemo, useState } = React;
+    const motion = window.Motion?.motion || window.framerMotion?.motion || {
+      div: "div",
+      form: "form",
+      button: "button"
+    };
+
+    const modes = {
+      login: {
+        title: "Open Price Predictor",
+        subtitle: "Login to run LSTM price predictions for selected months and years.",
+        button: "Login",
+        endpoint: "/api/auth/login"
+      },
+      register: {
+        title: "Create Forecast Account",
+        subtitle: "Register to save access for the arecanut price prediction dashboard.",
+        button: "Register",
+        endpoint: "/api/auth/register"
+      },
+      forgot: {
+        title: "Recover Dashboard Access",
+        subtitle: "Use the dummy OTP to set a new dashboard password.",
+        button: "Send OTP",
+        endpoint: "/api/auth/request-otp"
+      }
+    };
+
+    function FieldBackdrop() {
+      return (
+        <svg className="pointer-events-none absolute inset-0 h-full w-full opacity-70" viewBox="0 0 1200 760" preserveAspectRatio="none">
+          {[110, 260, 430, 620, 810, 1010].map((x, index) => (
+            <motion.path
+              key={x}
+              d={`M ${x} -40 C ${x - 150} 190, ${x + 175} 360, ${x - 40} 800`}
+              fill="none"
+              stroke={index % 2 ? "rgba(29,147,166,.24)" : "rgba(20,134,83,.2)"}
+              strokeWidth="2"
+              initial={{ pathLength: 0, opacity: 0 }}
+              animate={{ pathLength: 1, opacity: 1 }}
+              transition={{ duration: 1.5, delay: index * 0.08 }}
+            />
+          ))}
+        </svg>
+      );
+    }
+
+    function Field({ label, name, type = "text", value, onChange, placeholder, autoComplete }) {
+      return (
+        <label className="grid gap-2 text-sm font-bold text-[#5f7069]">
+          {label}
+          <input
+            className="h-12 rounded-lg border border-[#d8e4de] bg-white px-3 text-ink outline-none transition focus:border-leaf focus:ring-4 focus:ring-leaf/15"
+            name={name}
+            type={type}
+            value={value}
+            onChange={onChange}
+            placeholder={placeholder}
+            autoComplete={autoComplete}
+          />
+        </label>
+      );
+    }
+
+    function Message({ message }) {
+      if (!message.text) return null;
+      const color = message.type === "success"
+        ? "border-leaf/30 bg-[#e9f8ef] text-[#126c43]"
+        : "border-[#e7b9b2] bg-[#fff1ef] text-[#b73529]";
+      return <div className={`rounded-lg border px-3 py-3 text-sm font-semibold ${color}`}>{message.text}</div>;
+    }
+
+    function AuthCard() {
+      const [mode, setMode] = useState(window.INITIAL_AUTH_MODE || "login");
+      const [loading, setLoading] = useState(false);
+      const [otpSent, setOtpSent] = useState(false);
+      const [message, setMessage] = useState({ type: "", text: "" });
+      const [form, setForm] = useState({
+        name: "",
+        email: "",
+        phone: "",
+        password: "",
+        otp: ""
+      });
+
+      const active = modes[mode] || modes.login;
+      const cardKey = `${mode}-${otpSent}`;
+      const helper = useMemo(() => {
+        if (mode === "login") return "Login to run LSTM price predictions for selected months and years.";
+        if (mode === "register") return "Register to save access for the arecanut price prediction dashboard.";
+        return otpSent ? "Enter the dummy OTP and set a new dashboard password." : "Enter the registered phone number for your forecast account.";
+      }, [mode, otpSent]);
+
+      function updateField(event) {
+        setForm({ ...form, [event.target.name]: event.target.value });
+      }
+
+      function switchMode(nextMode) {
+        setMode(nextMode);
+        setOtpSent(false);
+        setMessage({ type: "", text: "" });
+      }
+
+      async function submit(event) {
+        event.preventDefault();
+        setLoading(true);
+        setMessage({ type: "", text: "" });
+
+        const endpoint = mode === "forgot" && otpSent ? "/api/auth/reset-password" : active.endpoint;
+        const payload = mode === "register"
+          ? { name: form.name, email: form.email, phone: form.phone, password: form.password }
+          : mode === "login"
+            ? { email: form.email, password: form.password }
+            : otpSent
+              ? { phone: form.phone, otp: form.otp, password: form.password }
+              : { phone: form.phone };
+
+        try {
+          const response = await fetch(endpoint, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          const data = await response.json();
+          if (!response.ok) throw new Error(data.message || "Something went wrong.");
+
+          setMessage({ type: "success", text: data.message || "Done." });
+          if (data.redirect) {
+            window.location.href = data.redirect;
+            return;
+          }
+          if (mode === "forgot" && !otpSent) setOtpSent(true);
+          if (mode === "forgot" && otpSent) {
+            setTimeout(() => switchMode("login"), 900);
+          }
+        } catch (error) {
+          setMessage({ type: "error", text: error.message });
+        } finally {
+          setLoading(false);
+        }
+      }
+
+      return (
+        <motion.div
+          className="relative z-10 w-full max-w-md rounded-lg border border-[#d8e4de] bg-white/95 p-6 shadow-card backdrop-blur"
+          initial={{ y: 28, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ duration: 0.45 }}
+        >
+          <div className="mb-6 grid gap-2">
+            <div className="flex items-center gap-3">
+              <div className="grid h-11 w-11 place-items-center rounded-lg border border-leaf/25 bg-[#dff4e8] font-black text-leaf">AP</div>
+              <div>
+                <p className="text-sm font-extrabold uppercase tracking-normal text-river">Secure Access</p>
+                <h1 className="text-3xl font-black tracking-normal">{active.title}</h1>
+              </div>
+            </div>
+            <p className="text-sm leading-6 text-[#5f7069]">{active.subtitle}</p>
+          </div>
+
+          <div className="mb-5 grid grid-cols-3 rounded-lg border border-[#d8e4de] bg-[#f6faf7] p-1">
+            {["login", "register", "forgot"].map(item => (
+              <button
+                key={item}
+                type="button"
+                onClick={() => switchMode(item)}
+                className={`h-10 rounded-md text-sm font-extrabold transition ${mode === item ? "bg-white text-leaf shadow-sm" : "text-[#5f7069]"}`}
+              >
+                {item === "forgot" ? "Reset" : item[0].toUpperCase() + item.slice(1)}
+              </button>
+            ))}
+          </div>
+
+          <motion.form key={cardKey} className="grid gap-4" onSubmit={submit} initial={{ x: 18, opacity: 0 }} animate={{ x: 0, opacity: 1 }}>
+            {mode === "register" && (
+              <Field label="Full Name" name="name" value={form.name} onChange={updateField} placeholder="Your name" autoComplete="name" />
+            )}
+
+            {(mode === "login" || mode === "register") && (
+              <Field label="Email" name="email" type="email" value={form.email} onChange={updateField} placeholder="you@example.com" autoComplete="email" />
+            )}
+
+            {(mode === "register" || mode === "forgot") && (
+              <Field label="Phone Number" name="phone" type="tel" value={form.phone} onChange={updateField} placeholder="+919876543210" autoComplete="tel" />
+            )}
+
+            {mode === "forgot" && otpSent && (
+              <Field label="OTP" name="otp" value={form.otp} onChange={updateField} placeholder="6-digit code" autoComplete="one-time-code" />
+            )}
+
+            {(mode !== "forgot" || otpSent) && (
+              <Field
+                label={mode === "forgot" ? "New Password" : "Password"}
+                name="password"
+                type="password"
+                value={form.password}
+                onChange={updateField}
+                placeholder="Minimum 8 characters"
+                autoComplete={mode === "login" ? "current-password" : "new-password"}
+              />
+            )}
+
+            <p className="text-xs font-semibold leading-5 text-[#6a7973]">{helper}</p>
+            <Message message={message} />
+
+            <motion.button
+              type="submit"
+              disabled={loading}
+              className="h-12 rounded-lg bg-leaf px-4 font-black text-white shadow-lg shadow-leaf/20 transition disabled:cursor-not-allowed disabled:opacity-70"
+              whileTap={{ scale: 0.98 }}
+            >
+              {loading ? "Please wait..." : mode === "forgot" && otpSent ? "Reset Password" : active.button}
+            </motion.button>
+          </motion.form>
+        </motion.div>
+      );
+    }
+
+    function App() {
+      return (
+        <main className="relative grid min-h-screen overflow-hidden">
+          <FieldBackdrop />
+          <section className="relative z-10 grid min-h-screen grid-cols-1 items-center gap-8 px-5 py-10 lg:grid-cols-[1fr_460px] lg:px-14">
+            <motion.div className="max-w-2xl" initial={{ x: -30, opacity: 0 }} animate={{ x: 0, opacity: 1 }}>
+              <p className="mb-4 w-fit rounded-lg border border-river/25 bg-white/80 px-3 py-2 text-sm font-extrabold uppercase tracking-normal text-river">
+                Arecanut Price Forecast
+              </p>
+              <h2 className="text-5xl font-black leading-none tracking-normal sm:text-6xl">
+                Sign in to predict arecanut modal prices.
+              </h2>
+              <p className="mt-5 max-w-xl text-base leading-7 text-[#5f7069]">
+                Use the Agmar dataset dashboard to forecast monthly modal price, review recent market movement, and compare saved model output.
+              </p>
+            </motion.div>
+            <AuthCard />
+          </section>
+        </main>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+    {% endraw %}
+  </script>
+</body>
+</html>
